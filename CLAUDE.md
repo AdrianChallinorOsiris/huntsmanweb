@@ -54,7 +54,7 @@ npx serve .output/public   # preview the static build
 New routes must be added to `routeRules` in `nuxt.config.ts` to be prerendered.
 
 ## Deployment (Bastet)
-Static files are served from Bastet. `./deploy` runs `npm run generate` then `ditto .output/public/ /Volumes/www/huntsman/` (Bastet share must be mounted). **Only run with Adrian's explicit approval.**
+Static files are served from Bastet (`/Data/www/huntsman`). `./deploy` runs `npm run generate` then `rsync` over SSH to `bastet:/Data/www/huntsman/` (no `--delete`). `./deploy --dry-run` shows what would change. Don't deploy through the NFS automount (`/System/Volumes/Data/mnt/Data`): the Mac user is uid 501, but files on Bastet belong to uid 1000, so it's read-only. **Only run a real deploy with Adrian's explicit approval.**
 
 ## Known issues / gotchas
 - Static site only: no server routes. Contact (WhatsApp join) and Letters use `mailto:` links.

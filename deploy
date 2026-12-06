@@ -1,7 +1,33 @@
-#!/bin/bash 
-echo "Deploying hunstman site to production web server"
-cd /Users/adrian/src/Huntsman
-npm run generate 
-ditto .output/public/ /Volumes/www/huntsman/ 
+#!/bin/bash
+# Build the static site and copy it to Bastet over SSH.
+# Usage: ./deploy            build and publish
+#        ./deploy --dry-run  build and show what would change, without copying
+set -euo pipefail
 
-echo "Deployed - open https://www.thehuntsman.org.uk"
+REMOTE_HOST=bastet
+REMOTE_DIR=/Data/www/huntsman
+PROJECT_DIR=/Users/adrian/src/Huntsman
+
+IS_DRY_RUN=false
+[[ "${1:-}" == "--dry-run" ]] && IS_DRY_RUN=true
+
+cd "$PROJECT_DIR"
+
+if ! ssh -o BatchMode=yes -o ConnectTimeout=5 "$REMOTE_HOST" test -w "$REMOTE_DIR"; then
+  echo "ERROR: cannot write to $REMOTE_HOST:$REMOTE_DIR over SSH" >&2
+  exit 1
+fi
+
+npm run generate
+
+# No --delete: files already on the server that are not in the build are left in place.
+RSYNC_FLAGS=-rltvz
+$IS_DRY_RUN && RSYNC_FLAGS="$RSYNC_FLAGS --dry-run"
+# shellcheck disable=SC2086
+rsync $RSYNC_FLAGS .output/public/ "$REMOTE_HOST:$REMOTE_DIR/"
+
+if $IS_DRY_RUN; then
+  echo "Dry run only - nothing was copied"
+else
+  echo "Deployed - open https://www.thehuntsman.org.uk"
+fi

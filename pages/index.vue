@@ -44,7 +44,15 @@ const exploreLinks = [
     <section class="py-12">
       <div class="container mx-auto px-4 max-w-4xl">
         <h2 class="text-2xl font-bold text-slate-800 mb-4">Watch: what is at stake</h2>
-        <VideoEmbed :video-id="VIMEO_VIDEO_ID" title="The Huntsman site: what is at stake" />
+        <a
+          :href="`https://vimeo.com/${VIMEO_VIDEO_ID}`"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 bg-slate-800 text-white rounded-lg font-semibold hover:bg-slate-700 transition-colors"
+        >
+          ▶ Watch the video on Vimeo
+          <span class="sr-only">(opens in a new tab)</span>
+        </a>
       </div>
     </section>
 
