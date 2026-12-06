@@ -4,7 +4,7 @@ const slug = route.params.slug as string[]
 const path = `/news/${Array.isArray(slug) ? slug.join('/') : slug}`
 
 const { data: article } = await useAsyncData(`news-${path}`, () =>
-  queryCollection('news').where('_path', '==', path).first(),
+  queryContent(path).findOne(),
 )
 
 if (!article.value) {

@@ -11,7 +11,7 @@ useHead({
 })
 
 const { data: newsList } = await useAsyncData('news-list', () =>
-  queryCollection('news').sort({ date: -1 }).all(),
+  queryContent('news').sort({ date: -1 }).find(),
 )
 </script>
 

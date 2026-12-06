@@ -44,11 +44,37 @@
           </li>
           <li>
             <NuxtLink
-              to="/about"
+              to="/documents"
               class="hover:text-amber-400 transition-colors"
               active-class="text-amber-400 font-medium"
             >
-              About us
+              Documents
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              to="/news"
+              class="hover:text-amber-400 transition-colors"
+              active-class="text-amber-400 font-medium"
+            >
+              News
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              to="/contact"
+              class="hover:text-amber-400 transition-colors"
+              active-class="text-amber-400 font-medium"
+            >
+              Contact
+            </NuxtLink>
+          </li>
+          <li>
+            <NuxtLink
+              to="/letters"
+              class="px-3 py-1 rounded bg-amber-500 text-slate-900 font-semibold hover:bg-amber-400 transition-colors"
+            >
+              Object now
             </NuxtLink>
           </li>
         </ul>

@@ -1,49 +1,22 @@
 <script setup lang="ts">
-import { reactive, ref } from 'vue'
+import { computed, reactive } from 'vue'
+import { CONTACT_EMAIL } from '~/data/application'
 
-const contactEmail = 'julie@juliefenner.co.uk'
+const form = reactive({ name: '', address: '', phone: '' })
 
-const form = reactive({
-  name: '',
-  address: '',
-  phone: '',
+const isReady = computed(() => Object.values(form).every((v) => v.trim() !== ''))
+
+// Static site: the request is sent from the visitor's own email program.
+const joinHref = computed(() => {
+  const subject = 'Please add me to the Huntsman residents\u2019 WhatsApp group'
+  const body = `Name: ${form.name.trim()}\nAddress: ${form.address.trim()}\nPhone: ${form.phone.trim()}\n\nI have read the privacy notice on the website and consent to my details being used to add me to the group.`
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 })
 
-const isSubmitting = ref(false)
-const submitError = ref<string | null>(null)
-const submitSuccess = ref(false)
-
-async function onSubmit() {
-  isSubmitting.value = true
-  submitError.value = null
-  submitSuccess.value = false
-
-  try {
-    await $fetch('/api/join-whatsapp', {
-      method: 'POST',
-      body: {
-        name: form.name,
-        address: form.address,
-        phone: form.phone,
-      },
-    })
-    submitSuccess.value = true
-    form.name = ''
-    form.address = ''
-    form.phone = ''
-  } catch (err: unknown) {
-    let message = 'Something went wrong. Please try again.'
-    if (err && typeof err === 'object' && 'data' in err) {
-      const data = (err as { data?: { message?: string } }).data
-      if (data?.message) message = data.message
-    } else if (err instanceof Error) {
-      message = err.message
-    }
-    submitError.value = message
-  } finally {
-    isSubmitting.value = false
-  }
-}
+useHead({
+  title: 'Contact | The Huntsman & Moorehead Way',
+  meta: [{ name: 'description', content: 'Join the Huntsman residents\u2019 WhatsApp group.' }],
+})
 </script>
 
 <template>
@@ -59,21 +32,7 @@ async function onSubmit() {
             This WhatsApp group is run by local residents as a forum for sharing information and discussing concerns about the proposed developments in our area. The group aims to keep residents informed, allow people to exchange views, and coordinate community responses where appropriate. Participation is voluntary and members are expected to engage respectfully.
           </p>
 
-          <div
-            v-if="submitSuccess"
-            class="mb-4 p-4 bg-green-50 border border-green-200 rounded-lg text-green-800 text-sm"
-          >
-            Thank you. Your request has been sent. We will be in touch shortly.
-          </div>
-
-          <div
-            v-if="submitError"
-            class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg text-red-800 text-sm"
-          >
-            {{ submitError }}
-          </div>
-
-          <form class="space-y-4" @submit.prevent="onSubmit">
+          <form class="space-y-4" @submit.prevent>
             <div>
               <label for="name" class="block text-sm font-medium text-slate-700 mb-1">Name</label>
               <input
@@ -107,19 +66,26 @@ async function onSubmit() {
                 placeholder="Your phone number"
               />
             </div>
-            <button
-              type="submit"
-              :disabled="isSubmitting"
-              class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+            <a
+              v-if="isReady"
+              :href="joinHref"
+              class="inline-block px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium"
             >
-              {{ isSubmitting ? 'Sending...' : 'Submit' }}
-            </button>
+              Send request by email
+            </a>
+            <span v-else class="inline-block px-4 py-2 bg-slate-300 text-slate-600 rounded-lg font-medium cursor-not-allowed" aria-disabled="true">
+              Send request by email
+            </span>
+            <p class="text-sm text-slate-500">
+              This opens a pre-filled email in your own email program for you to check and send. Nothing is sent from this website.
+              If no email opens, write to <a :href="`mailto:${CONTACT_EMAIL}`" class="text-amber-600 underline">{{ CONTACT_EMAIL }}</a> with your name, address and phone number.
+            </p>
           </form>
 
           <div class="mt-6 p-4 bg-white rounded-lg border border-slate-200 text-xs text-slate-600 space-y-3">
             <h3 class="font-semibold text-slate-800">Privacy Notice</h3>
             <p>
-              By completing this form you consent to us using your personal data to add you to the campaign WhatsApp group.
+              By sending this request you consent to us using your personal data to add you to the campaign WhatsApp group.
             </p>
             <p>
               We will collect your name, phone number, and address. Your name and phone number will be used to add you to the WhatsApp group, where your phone number may be visible to other members of the group.
@@ -145,10 +111,10 @@ async function onSubmit() {
             This email is for website issues only, not for contact with the Huntsman campaign group. All contact with the Huntsman group should be via WhatsApp.
           </p>
           <a
-            :href="`mailto:${contactEmail}`"
+            :href="`mailto:${CONTACT_EMAIL}`"
             class="text-amber-600 hover:text-amber-700 font-medium"
           >
-            {{ contactEmail }}
+            {{ CONTACT_EMAIL }}
           </a>
         </div>
       </div>

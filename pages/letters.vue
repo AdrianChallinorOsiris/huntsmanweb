@@ -1,11 +1,14 @@
 <script setup lang="ts">
+import { application } from '~/data/application'
+import { letterTemplates } from '~/data/letters'
+
 useHead({
-  title: 'Letters | The Huntsman & Moorehead Way',
+  title: 'Write your objection | The Huntsman & Moorehead Way',
   meta: [
     {
       name: 'description',
       content:
-        'Letter templates to send to the planning authority about The Huntsman Sports Ground and Moorehead Way development. Coming soon.',
+        'Ready-made letters objecting to planning application 26/2314/F at the former Huntsman Sports Ground. Add your details, edit, and send to the council.',
     },
   ],
 })
@@ -13,28 +16,35 @@ useHead({
 
 <template>
   <div class="py-12">
-    <div class="container mx-auto px-4 max-w-2xl">
-      <h1 class="text-3xl font-bold text-slate-800 mb-6">Letters to the planning authority</h1>
+    <div class="container mx-auto px-4 max-w-3xl">
+      <h1 class="text-3xl font-bold text-slate-800 mb-4">Write your objection</h1>
 
-      <div class="p-8 bg-slate-50 rounded-lg border border-slate-200">
-        <p class="text-lg text-slate-600 mb-4">
-          We are preparing letter templates that you can use to submit objections or enquiries to the
-          planning authority about The Huntsman Sports Ground and Moorehead Way development.
+      <div class="text-lg text-slate-600 mb-8 space-y-4">
+        <p>
+          There are two ways to object to application <strong>{{ application.reference }}</strong>:
         </p>
-
-        <p class="text-slate-600 mb-6">
-          You will be able to add your contact details, edit the letter if you wish, and then open a
-          pre-formatted email ready for you to approve and send.
+        <ol class="list-decimal pl-6 space-y-2">
+          <li>
+            <strong>Online:</strong> go to the
+            <a :href="application.portalUrl" target="_blank" rel="noopener noreferrer" class="text-amber-600 hover:text-amber-700 underline">Royal Borough of Greenwich planning website</a>,
+            search for {{ application.reference }} and click "Comment". You can paste in a letter from below.
+          </li>
+          <li>
+            <strong>By email:</strong> use a letter below. It opens in your own email program, addressed to
+            the case officer, {{ application.caseOfficer }} ({{ application.caseOfficerEmail }}).
+          </li>
+        </ol>
+        <p class="text-base">
+          <strong>Tips:</strong> include your full name and postal address, or your comment may not count.
+          Personal objections in your own words carry more weight than identical copies. Stick to planning
+          reasons. Loss of property value and private legal disputes do not count. See
+          <NuxtLink to="/why-object" class="text-amber-600 hover:text-amber-700 underline">Why object?</NuxtLink>
+          for the full grounds.
         </p>
+      </div>
 
-        <p class="text-slate-700 font-medium">This page is coming soon.</p>
-
-        <p class="text-sm text-slate-500 mt-2">
-          In the meantime, please <NuxtLink to="/contact" class="text-amber-600 hover:text-amber-700"
-            >contact us</NuxtLink
-          >
-          if you would like help with submitting your views.
-        </p>
+      <div class="space-y-10">
+        <LetterEditor v-for="template in letterTemplates" :key="template.id" :template="template" />
       </div>
     </div>
   </div>

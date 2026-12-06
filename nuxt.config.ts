@@ -31,12 +31,6 @@ export default defineNuxtConfig({
     },
   },
 
-  runtimeConfig: {
-    smtpUser: '',
-    smtpPassword: '',
-    joinWhatsappRecipientEmail: 'julie@juliefenner.co.uk',
-  },
-
   site: {
     url: 'https://thehuntsman.org.uk',
   },
