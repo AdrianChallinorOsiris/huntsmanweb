@@ -19,6 +19,8 @@ useHead({
     <div class="container mx-auto px-4 max-w-3xl">
       <h1 class="text-3xl font-bold text-slate-800 mb-4">Write your objection</h1>
 
+      <DeadlineBanner />
+
       <div class="text-lg text-slate-600 mb-8 space-y-4">
         <p>
           There are two ways to object to application <strong>{{ application.reference }}</strong>:

@@ -12,12 +12,7 @@ import { application } from '~/data/application'
         runs into the Christmas holidays.
       </p>
 
-      <p
-        role="alert"
-        class="mb-6 rounded-lg bg-red-700 text-white px-5 py-4 text-xl md:text-2xl font-bold text-center shadow-lg ring-4 ring-red-300"
-      >
-        ⚠ Objections must be raised by {{ application.objectionDeadline }}
-      </p>
+      <DeadlineBanner />
 
       <dl class="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-slate-700 mb-6">
         <div><dt class="inline font-semibold">Application reference:</dt> <dd class="inline">{{ application.reference }}</dd></div>
