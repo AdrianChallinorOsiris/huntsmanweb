@@ -5,6 +5,7 @@ export const application = {
   applicant: 'Derreb Limited',
   validatedOn: '20 November 2026',
   decisionDueBy: '19 February 2027',
+  objectionDeadline: '21 December 2026',
   caseOfficer: 'Andrew Harris',
   caseOfficerEmail: 'andrew.harris@royalgreenwich.gov.uk',
   councilAddress:
